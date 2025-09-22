@@ -1,7 +1,7 @@
 package com.itproger;
 
 import javax.swing.plaf.metal.MetalTheme;
-//Клас фібоначі
+
 public class Fibonacci {
     private int index;
     private long value;
@@ -11,12 +11,19 @@ public class Fibonacci {
         this.value = value;
     }
 
-    public static boolean isCube(long value){
-        long num = Math.round(Math.cbrt(value));
-        return num*num*num == value;
+    public boolean isCube(){
+        if (this.value < 0) {
+            return false;
+        }
+        long num = Math.round(Math.cbrt(this.value));
+        return num*num*num == this.value;
     }
 
     public long getValue() {
         return value;
+    }
+
+    public String toString() {
+        return "Число #" + (index + 1) + " = " + value;
     }
 }
