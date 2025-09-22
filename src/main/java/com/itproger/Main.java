@@ -11,7 +11,7 @@ public class Main {
         Scanner scan = new Scanner(System.in);
         N = scan.nextInt();
 
-        long[] numbers = new  long[N];
+        Fibonacci[] numbers = new  Fibonacci[N];
 
         long a = 1, b = 1;
         for(int i=0; i<N; i++){
@@ -23,17 +23,16 @@ public class Main {
                 a = b;
                 b = value;
             }
-            numbers[i] = value;
+            numbers[i] = new Fibonacci(i, value);
         }
 
         System.out.println("Перші "+N+" чисел Фібоначчі:");
-        for(long num: numbers){
+        for(Fibonacci num: numbers){
             System.out.print(num);
-            if(Fibonacci.isCube(num)){
+            if(num.isCube()){
                 System.out.print(" Це чило кубічне!");
             }
             System.out.println();
         }
-
     }
 }
